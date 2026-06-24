@@ -11,3 +11,11 @@ Vision-language-action models (VLA) are advancing rapidly in robotic manipulatio
 we proposes OAC-VLA (Ordinal Adaptive Chunking VLA), whose pipeline is shown in the figure： We take the ordinal regression action head as a unified probabilistic foundation, and on top of it we build a monotonicity-based adaptive chunking mechanism together with an Online Trajectory Preference Optimization (OTPO) algorithm. This makes training-time trajectory sampling and inference-time deployment run under the same adaptive execution rule. 
 
 <img src="./fig1.png" alt="An overview of the OAC-VLA pipeline" width="1000"/>
+
+## Results on Calvin ABC-D
+| method | 1/5 | 2/5 | 3/5 | 4/5 | 5/5 | Avg. Len. |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| ord | 97.1 | 91.3 | 83.8 | 78 | 70.8 | 4.21 |
+| Ord+ada | 96.9 | 90.8 | 84.8 | 79 | 72.9 | 4.24 |
+| Ord+otpo | 97.5 | 92.6 | 85.6 | 79.5 | 72.5 | 4.28 |
+| Ord+ada+otpo | 98.1 | 94.2 | 88.5 | 82.6 | 75.5 | 4.39 |
