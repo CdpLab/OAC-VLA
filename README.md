@@ -120,3 +120,23 @@ CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/online_grpo_calvin.py \
     --save_every 20 --skip_no_count \
     2>&1 | tee logs/<YOUR_LOG_NAME>.log
 ```
+
+### 3. Evaluation
+After training is complete, you can evaluate the RL-finetuned model on the CALVIN benchmark using the following command. Please replace the placeholders with your corresponding checkpoint paths:
+
+```bash
+CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/evaluate_calvin_ord.py \
+    --pretrained_checkpoint <YOUR_PRETRAINED_CHECKPOINT> \
+    --rl_checkpoint <YOUR_RL_CHECKPOINT> \
+    --use_discrete True \
+    --discrete_type ordinal \
+    --use_l1_regression True \
+    --num_images_in_input 2 \
+    --adaptive_chunk True \
+    --adaptive_signal monotonicity \
+    --adaptive_mode within \
+    --adaptive_base_threshold 1.3 \
+    --adaptive_cdp_modulation 0.0 \
+    --use_fixed_rollout True \
+    2>&1 | tee logs/<YOUR_LOG_NAME>.log
+```
