@@ -140,3 +140,7 @@ CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/evaluate_calvin_ord.py \
     --use_fixed_rollout True \
     2>&1 | tee logs/<YOUR_LOG_NAME>.log
 ```
+
+## ❤️ Acknowledgment
+
+Our code is built upon [VLA-Adapter](https://github.com/OpenHelix-Team/VLA-Adapter). We sincerely thank the authors for open-sourcing their excellent work. We also thank [OpenVLA-OFT](https://github.com/moojink/openvla-oft), [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO), and [CALVIN](https://github.com/mees/calvin) for the foundations they provide.
