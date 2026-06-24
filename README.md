@@ -38,7 +38,7 @@ conda activate oac-vla
 pip install torch==2.2.0 torchvision==0.17.0 torchaudio==2.2.0
 
 # Clone OAC-VLA and install (this repo already contains the VLA-Adapter codebase)
-git clone https://github.com/CdpLab/OAC-VLA.git
+git clone https://github.com/qiaojiaren111/OAC-VLA.git
 cd OAC-VLA
 pip install -e .
 
