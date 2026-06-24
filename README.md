@@ -79,3 +79,7 @@ cd $CALVIN_ROOT/dataset && sh download_data.sh ABC
 ### 4. VLM Backbone
 Download the Prismatic-VLM (Qwen2.5-0.5B) backbone into `pretrained_models/`:
 - https://huggingface.co/Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-0_5b
+
+## Run
+
+
