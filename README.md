@@ -82,4 +82,22 @@ Download the Prismatic-VLM (Qwen2.5-0.5B) backbone into `pretrained_models/`:
 
 ## Run
 
+### 1. Training
+Once the environment and dataset are set up, you can start fine-tuning the model using the following command. Please replace the placeholders (the parts enclosed in `< >`) with your actual paths and specify your GPU ID:
+
+```bash
+CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/finetune_dual_bc.py \
+    --pretrained_checkpoint <YOUR_CHECKPOINT_PATH> \
+    --expert_data_path <YOUR_DATA_PATH> \
+    --task_suite calvin_abc \
+    --train_mode discrete \
+    --discrete_type ordinal \
+    --num_bins 256 \
+    --max_steps 200000 \
+    --save_every 20000 \
+    --train_proprio \
+    --batch_size 16 \
+    --learning_rate 2e-4 \
+    --output_dir <YOUR_OUTPUT_DIR>
+
 
