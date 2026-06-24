@@ -21,3 +21,61 @@ we proposes OAC-VLA (Ordinal Adaptive Chunking VLA), whose pipeline is shown in 
 | Ord+ada | 96.9 | 90.8 | 84.8 | 79 | 72.9 | 4.24 |
 | Ord+otpo | 97.5 | 92.6 | 85.6 | 79.5 | 72.5 | 4.28 |
 | Ord+ada+otpo | 98.1 | 94.2 | 88.5 | 82.6 | 75.5 | 4.39 |
+
+## 🛠️ Environment Setup
+
+> OAC-VLA is built directly on top of **[VLA-Adapter](https://github.com/OpenHelix-Team/VLA-Adapter)**, and our environment (including datasets and simulators) is **identical** to it. The steps below are self-contained; for extra GPU-specific training configs, please also refer to the VLA-Adapter repo.
+
+### 1. Conda Environment
+```bash
+conda create -n oac-vla python=3.10.16 -y
+conda activate oac-vla
+```
+
+### 2. Install Dependencies
+```bash
+# PyTorch (pick the command matching your CUDA: https://pytorch.org/get-started/locally/)
+pip install torch==2.2.0 torchvision==0.17.0 torchaudio==2.2.0
+
+# Clone OAC-VLA and install (this repo already contains the VLA-Adapter codebase)
+git clone https://github.com/CdpLab/OAC-VLA.git
+cd OAC-VLA
+pip install -e .
+
+# Build tools
+pip install packaging ninja
+ninja --version; echo $?   # should print 0
+
+# Flash Attention 2 — see https://github.com/Dao-AILab/flash-attention/releases/tag/v2.5.5
+pip install "flash-attn==2.5.5" --no-build-isolation
+```
+
+### 3. Benchmarks (LIBERO + CALVIN)
+The datasets and simulators are the same as VLA-Adapter.
+
+**LIBERO**
+```bash
+git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git
+pip install -e LIBERO
+pip install -r experiments/robot/libero/libero_requirements.txt
+
+# RLDS datasets (~10GB). NOTE: remove the "modified_" prefix from the folder names afterwards.
+git clone git@hf.co:datasets/openvla/modified_libero_rlds
+```
+
+**CALVIN (ABC→D)**
+```bash
+git clone --recurse-submodules https://github.com/mees/calvin.git
+export CALVIN_ROOT=$(pwd)/calvin
+cd $CALVIN_ROOT && sh install.sh
+cd $CALVIN_ROOT/dataset && sh download_data.sh ABC
+```
+
+> If you hit `AttributeError: 'NoneType' object has no attribute 'eglQueryString'`:
+> ```bash
+> sudo apt-get install libgl1-mesa-dev libegl1-mesa-dev libgles2-mesa-dev libglew-dev
+> ```
+
+### 4. VLM Backbone
+Download the Prismatic-VLM (Qwen2.5-0.5B) backbone into `pretrained_models/`:
+- https://huggingface.co/Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-0_5b
