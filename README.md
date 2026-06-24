@@ -24,7 +24,7 @@ we proposes OAC-VLA (Ordinal Adaptive Chunking VLA), whose pipeline is shown in 
 
 ## 🛠️ Environment Setup
 
-> OAC-VLA is built directly on top of **[VLA-Adapter](https://github.com/OpenHelix-Team/VLA-Adapter)**, and our environment (including datasets and simulators) is **identical** to it. The steps below are self-contained; for extra GPU-specific training configs, please also refer to the VLA-Adapter repo.
+> OAC-VLA is built directly on top of the excellent work **[VLA-Adapter](https://github.com/OpenHelix-Team/VLA-Adapter)**, and our environment (including datasets and simulators) is **identical** to it. The steps below are self-contained; for extra GPU-specific training configs, please also refer to the VLA-Adapter repo.
 
 ### 1. Conda Environment
 ```bash
