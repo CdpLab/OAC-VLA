@@ -82,7 +82,7 @@ Download the Prismatic-VLM (Qwen2.5-0.5B) backbone into `pretrained_models/`:
 
 ## Run
 
-### 1. Training
+### 1. BC Training
 Once the environment and dataset are set up, you can start fine-tuning the model using the following command. Please replace the placeholders (the parts enclosed in `< >`) with your actual paths and specify your GPU ID:
 
 ```bash
@@ -99,5 +99,24 @@ CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/finetune_dual_bc.py \
     --batch_size 16 \
     --learning_rate 2e-4 \
     --output_dir <YOUR_OUTPUT_DIR>
+```
 
-
+### 2. Reinforcement Learning Training
+After completing the initial fine-tuning, the next step is online reinforcement learning. Make sure you have the fine-tuned BC model checkpoint ready, and replace the `<placeholders>` with your actual paths:
+```bash
+CUDA_VISIBLE_DEVICES=<GPU_ID> python vla-scripts/online_grpo_calvin.py \
+    --pretrained_checkpoint <YOUR_PRETRAINED_CHECKPOINT> \
+    --bc_checkpoint <YOUR_BC_CHECKPOINT> \
+    --output_dir <YOUR_OUTPUT_DIR> \
+    --discrete_type ordinal --num_bins 256 \
+    --max_steps 400 --num_generations 12 --ep_len 360 \
+    --learning_rate 1e-5 \
+    --temperature_initial 0.02 --temperature_final 0.005 --temperature_decay_steps 300 \
+    --entropy_coef 0.001 \
+    --use_otpo --otpo_beta 0.02 \
+    --rollout_adaptive_chunk \
+    --use_critical_weights \
+    --critical_temporal_blend 0.0 \
+    --save_every 20 --skip_no_count \
+    2>&1 | tee logs/<YOUR_LOG_NAME>.log
+```
