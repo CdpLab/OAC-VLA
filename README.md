@@ -1,7 +1,6 @@
 #  <p align="center">OAC-VLA: Ordinal Adaptive Chunking with Reinforcement Learning for Vision-Language-Action Models</p>
 
- <p align="center">Jia Liu, Jiaxu Ning, Zhou Zhuang, Zirui Jiang, and Dapeng Chen</p>
-  <p align="center">Nanjing University of Information Science & Technology</p>
+
 
 ---
 ## <p align="center">ABSTRACT</p>
